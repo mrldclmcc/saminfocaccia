@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samin Nosrat's Sky High Focaccia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Helvetica Neue', Roboto, sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .recipe-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .recipe-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .recipe-yield {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .time-commitment {
+            background-color: #f8e8e8;
+            border: 2px solid #c85a54;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: 600;
+            color: #c85a54;
+        }
+
+        .recipe-image-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: #f5f5f5;
+            border: 2px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            border-radius: 8px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #222;
+            border-bottom: 3px solid #e5e5e5;
+            padding-bottom: 10px;
+        }
+
+        .scaling-controls {
+            background-color: #f0f8f0;
+            border: 2px solid #7cb37c;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .scaling-controls h3 {
+            margin-bottom: 15px;
+            color: #5a8a5a;
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .input-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-item label {
+            font-weight: 600;
+            color: #5a8a5a;
+            font-size: 0.9rem;
+        }
+
+        .input-item input {
+            padding: 10px;
+            border: 2px solid #7cb37c;
+            border-radius: 4px;
+            font-size: 1rem;
+            width: 120px;
+            background-color: white;
+        }
+
+        .ingredient-list {
+            list-style: none;
+        }
+
+        .ingredient-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .ingredient-item:last-child {
+            border-bottom: none;
+        }
+
+        .ingredient-name {
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .ingredient-amounts {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+        }
+
+        .ingredient-grams {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #222;
+        }
+
+        .ingredient-volume {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .method-list {
+            counter-reset: step-counter;
+            list-style: none;
+        }
+
+        .method-step {
+            counter-increment: step-counter;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .method-step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-color: #7cb37c;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .time-highlight {
+            background-color: #f8e8e8;
+            color: #c85a54;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .technique-highlight {
+            background-color: #f0f8f0;
+            border-left: 4px solid #7cb37c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .recipe-note {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            
+            .recipe-title {
+                font-size: 1.8rem;
+            }
+            
+            .input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .input-item input {
+                width: 100%;
+            }
+            
+            .ingredient-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .ingredient-amounts {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="recipe-header">
+            <h1 class="recipe-title">Samin Nosrat's Sky High Focaccia</h1>
+            <p class="recipe-yield">MAKES ONE 18 × 13-INCH FOCACCIA</p>
+            <div class="time-commitment">
+                ⏰ Total Time: 4 hours active + 12-24 hours proofing
+            </div>
+        </header>
+
+        <!-- Image placeholder - ADD IMAGE SOURCE URL HERE -->
+        <figure class="recipe-image-placeholder">
+            Recipe Image Placeholder - Add image source URL here
+        </figure>
+
+        <section class="section">
+            <h2 class="section-title">Interactive Scaling & Ingredients</h2>
+            
+            <div class="scaling-controls">
+                <h3>Scale Recipe</h3>
+                <div class="input-group">
+                    <div class="input-item">
+                        <label for="focaccias">Number of Focaccias:</label>
+                        <input type="number" id="focaccias" min="0.25" step="0.25" value="1">
+                    </div>
+                    <div class="input-item">
+                        <label for="flour-grams">Bread Flour (grams):</label>
+                        <input type="number" id="flour-grams" min="100" step="50" value="800">
+                    </div>
+                </div>
+            </div>
+
+            <ul class="ingredient-list" id="ingredient-list">
+                <!-- Ingredients will be populated by JavaScript -->
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Method</h2>
+            <ol class="method-list">
+                <li class="method-step">
+                    In a very large bowl, stir together <span id="water-1">2½ cups (600g)</span> of the water, the yeast, and the honey. Let sit for <span class="time-highlight">5 minutes</span>, until frothy.
+                </li>
+                <li class="method-step">
+                    Use your hands or a large spoon to mix the flour into the yeast mixture until all the flour is incorporated. Cover with a clean, damp kitchen towel and let sit for <span class="time-highlight">30 minutes</span>.
+                </li>
+                <li class="method-step">
+                    Add the remaining <span id="water-2">½ cup (120g)</span> water, the kosher salt, and the oil. Use your hands to incorporate. As the dough absorbs the salt, it will behave sort of strangely, seeming to fall apart—this is fine. Just keep kneading and squeezing it with your hands—it'll come back together eventually, especially once it has a chance to rest.
+                </li>
+                <li class="method-step">
+                    <div class="technique-highlight">
+                        <strong>DOUGH TURNING TECHNIQUE:</strong><br>
+                        Cover the bowl with a damp kitchen towel and set it in a warm spot to continue proofing. Every <span class="time-highlight">30 minutes</span> or so for the next <span class="time-highlight">2½ hours</span>, turn the dough. (Note that each turn consists of four quarter-turns, or folds.) With wet hands, gently loosen the dough from the north side of the bowl. Stretch the dough up until it resists, then fold it toward the south side of the bowl. Give the bowl a quarter-turn and repeat. Repeat twice more to end up where you started.
+                    </div>
+                </li>
+                <li class="method-step">
+                    <div class="technique-highlight">
+                        Cover with the damp towel. During this first turn, the dough may not yet be relaxed enough to tolerate all four folds, but do your best. As the dough relaxes, it'll become more elastic, and each turn will be more gratifying!
+                    </div>
+                </li>
+                <li class="method-step">
+                    After about <span class="time-highlight">3 hours total</span>, the dough should be billowy and have doubled in volume. If not, continue to let rise and turn for up to <span class="time-highlight">1 hour longer</span>, moving the bowl to a warmer spot if necessary. After the final set of folds, gather up the edges of the dough into the center as if you're making a massive dumpling, and then carefully flip it to tuck the seam underneath. Gently coat the top of the dough with a little oil, seal the bowl with plastic wrap or a lid, and refrigerate for <span class="time-highlight">12 to 24 hours</span>.
+                </li>
+                <li class="method-step">
+                    Generously coat the bottom and sides of a half-sheet pan with nonstick cooking spray, then drizzle with 2 to 3 tablespoons oil. Gently transfer the dough to the pan, cover with plastic wrap or a lid, and set in a warm spot to come to room temperature for <span class="time-highlight">30 minutes</span>.
+                </li>
+                <li class="method-step">
+                    With lightly oiled hands, gently stretch the dough to fill the pan, then drizzle with another 2 to 3 tablespoons oil. (Skip this oil on top if using the dough to make Barbari Focaccia, this page.) Return the pan to a warm spot and allow to proof for <span class="time-highlight">30 minutes</span>.
+                </li>
+                <li class="method-step">
+                    Gently stretch the dough again to fill the entire pan. Repeat the stretching twice more over the next hour, then continue proofing the dough untouched until it's jiggly, bubbly, and flush with the top of the pan, <span class="time-highlight">1 to 2 hours longer</span>, depending on the ambient temperature. <span class="time-highlight">(Don't rush this step—it will make all the difference in getting the tallest, chewiest focaccia possible!)</span>
+                </li>
+                <li class="method-step">
+                    Meanwhile, adjust an oven rack to the lowest position, place an overturned sheet pan on the rack, and preheat to 450°F.
+                </li>
+                <li class="method-step">
+                    Once the dough is flush with the top of the pan, dip the pads of your fingers in any oil that's pooled in the corners of the pan. Spread your fingers wide like a piano impresario and make dimples across the entire pan of dough, pressing firmly to the bottom of the pan (this is the fun part!). Sprinkle evenly with flaky salt.
+                </li>
+                <li class="method-step">
+                    Place the sheet pan with the focaccia on the overturned sheet pan in the oven and bake for <span class="time-highlight">25 to 28 minutes</span>, until the corners are pulling away from the pan and the top is golden brown and glistening. If the top needs a little more browning, transfer to the top rack and bake for <span class="time-highlight">3 to 5 minutes longer</span>.
+                </li>
+                <li class="method-step">
+                    Cool the focaccia in the pan for <span class="time-highlight">5 minutes</span>, then use a thin flexible metal spatula to gently loosen it from the pan. Cool completely on a wire rack before slicing.
+                </li>
+                <li class="method-step">
+                    Store for up to 3 days wrapped in a paper bag inside of a plastic bag (this prevents the salt from dissolving). Bring back to life with a quick toast. Freeze for up to 3 months.
+                </li>
+            </ol>
+            
+            <div class="recipe-note">
+                <strong>Recipe note:</strong> In warm weather, turns can be done every 20 minutes, and in colder weather, turns can take up to 40 minutes.
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Recipe data with baker's percentages (flour = 100%)
+        const recipeData = {
+            flour: { grams: 800, volume: "6 cups minus 1 tablespoon", percentage: 100 },
+            water: { grams: 720, volume: "3 cups", percentage: 90 },
+            yeast: { grams: 7, volume: "2¼ teaspoons", percentage: 0.875 },
+            honey: { grams: 4, volume: "½ teaspoon", percentage: 0.5 },
+            salt: { grams: 20, volume: "2 tablespoons plus ½ teaspoon", percentage: 2.5 },
+            oil: { grams: 46, volume: "Scant ¼ cup", percentage: 5.75 }
+        };
+
+        // DOM elements
+        const focacciasInput = document.getElementById('focaccias');
+        const flourGramsInput = document.getElementById('flour-grams');
+        const ingredientList = document.getElementById('ingredient-list');
+        const water1Span = document.getElementById('water-1');
+        const water2Span = document.getElementById('water-2');
+
+        // Scaling functions
+        function calculateFromFocaccias(focaccias) {
+            return focaccias * 800; // 800g flour per focaccia
+        }
+
+        function calculateFromFlourGrams(flourGrams) {
+            return flourGrams / 800; // How many focaccias
+        }
+
+        function scaleIngredient(baseAmount, scaleFactor) {
+            return Math.round(baseAmount * scaleFactor * 100) / 100;
+        }
+
+        function scaleVolume(baseVolume, scaleFactor) {
+            // Simple volume scaling - in a real app, this would be more sophisticated
+            if (scaleFactor === 1) return baseVolume;
+            
+            // Extract numbers from volume strings and scale them
+            const numberRegex = /(\d+(?:\.\d+)?|\d+\s*\¼|\d+\s*½|\d+\s*¾|¼|½|¾)/g;
+            
+            return baseVolume.replace(numberRegex, (match) => {
+                let num;
+                if (match.includes('¼')) num = parseFloat(match.replace('¼', '')) + 0.25;
+                else if (match.includes('½')) num = parseFloat(match.replace('½', '')) + 0.5;
+                else if (match.includes('¾')) num = parseFloat(match.replace('¾', '')) + 0.75;
+                else if (match === '¼') num = 0.25;
+                else if (match === '½') num = 0.5;
+                else if (match === '¾') num = 0.75;
+                else num = parseFloat(match);
+                
+                const scaled = num * scaleFactor;
+                
+                // Convert back to fractions for common cases
+                const remainder = scaled % 1;
+                const whole = Math.floor(scaled);
+                
+                if (Math.abs(remainder - 0.25) < 0.05) return whole > 0 ? `${whole}¼` : '¼';
+                if (Math.abs(remainder - 0.5) < 0.05) return whole > 0 ? `${whole}½` : '½';
+                if (Math.abs(remainder - 0.75) < 0.05) return whole > 0 ? `${whole}¾` : '¾';
+                
+                return scaled < 0.1 ? scaled.toFixed(2) : scaled.toFixed(1);
+            });
+        }
+
+        function updateIngredients() {
+            const flourGrams = parseFloat(flourGramsInput.value);
+            const scaleFactor = flourGrams / 800;
+
+            let html = '';
+            
+            // Add each ingredient
+            Object.entries(recipeData).forEach(([key, data]) => {
+                const scaledGrams = scaleIngredient(data.grams, scaleFactor);
+                const scaledVolume = scaleVolume(data.volume, scaleFactor);
+                const displayName = key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1');
+                
+                // Special handling for different ingredient names
+                let ingredientName = displayName;
+                if (key === 'flour') ingredientName = 'Bread Flour';
+                if (key === 'water') ingredientName = 'Water (Warm)';
+                if (key === 'yeast') ingredientName = 'Active Dry Yeast';
+                if (key === 'salt') ingredientName = 'Kosher Salt';
+                if (key === 'oil') ingredientName = 'Olive Oil';
+
+                html += `
+                    <li class="ingredient-item">
+                        <span class="ingredient-name">${ingredientName}</span>
+                        <div class="ingredient-amounts">
+                            <span class="ingredient-grams">${scaledGrams}g</span>
+                            <span class="ingredient-volume">${scaledVolume}</span>
+                        </div>
+                    </li>
+                `;
+            });
+
+            // Add flaky salt
+            html += `
+                <li class="ingredient-item">
+                    <span class="ingredient-name">Flaky Salt (for sprinkling)</span>
+                    <div class="ingredient-amounts">
+                        <span class="ingredient-grams">To taste</span>
+                        <span class="ingredient-volume">For sprinkling</span>
+                    </div>
+                </li>
+            `;
+
+            ingredientList.innerHTML = html;
+
+            // Update method water amounts
+            const scaledWater1 = scaleIngredient(600, scaleFactor);
+            const scaledWater2 = scaleIngredient(120, scaleFactor);
+            
+            const scaledVolume1 = scaleVolume("2½ cups", scaleFactor);
+            const scaledVolume2 = scaleVolume("½ cup", scaleFactor);
+            
+            water1Span.textContent = `${scaledVolume1} (${scaledWater1}g)`;
+            water2Span.textContent = `${scaledVolume2} (${scaledWater2}g)`;
+        }
+
+        // Event listeners
+        focacciasInput.addEventListener('input', (e) => {
+            const focaccias = parseFloat(e.target.value) || 1;
+            const flourGrams = calculateFromFocaccias(focaccias);
+            flourGramsInput.value = flourGrams;
+            updateIngredients();
+        });
+
+        flourGramsInput.addEventListener('input', (e) => {
+            const flourGrams = parseFloat(e.target.value) || 800;
+            const focaccias = calculateFromFlourGrams(flourGrams);
+            focacciasInput.value = focaccias.toFixed(2);
+            updateIngredients();
+        });
+
+        // Initialize
+        updateIngredients();
+    </script>
+</body>
+</html>
